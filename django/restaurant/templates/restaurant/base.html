@@ -1,10 +1,9 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}{% block rest_title %}زرّین{% endblock %} | رستوران فاین‌داینینگ نمایشی{% endblock %}
-{% block meta_description %}زرّین — رستوران فاین‌داینینگ نمایشی (برند خیالی) با جنگو{% endblock %}
+{% block title %}{% block rest_title %}زرّین{% endblock %} | رستوران فاین‌داینینگ{% endblock %}
+{% block meta_description %}زرّین — رستوران فاین‌داینینگ{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'restaurant/css/restaurant.css' %}">{% endblock %}
 {% block body %}
-<div class="demo-bar">دموی نمایشی جنگو — برند، منو و رزروها خیالی‌اند.</div>
 <header class="site-header">
   <a class="brand" href="{% url 'restaurant:home' %}">✦ زرّین</a>
   <nav>
