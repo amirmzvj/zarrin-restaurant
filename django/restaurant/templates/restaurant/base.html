@@ -1,19 +1,104 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}{% block rest_title %}زرّین{% endblock %} | رستوران فاین‌داینینگ{% endblock %}
-{% block meta_description %}زرّین — رستوران فاین‌داینینگ{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'restaurant/css/restaurant.css' %}">{% endblock %}
+{% block meta_description %}زرّین — رستوران فاین‌داینینگ فارسی و راست‌چین: منوی زنده از دیتابیس، پیشنهاد سرآشپز، گالری، نظرات مهمانان و رزرو میز با کد تأیید.{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'restaurant/css/restaurant.css' %}?v=20261230-bot4">
+<link rel="stylesheet" href="{% static 'restaurant/css/support-chat.css' %}?v=20261230-bot4">{% endblock %}
 {% block body %}
-<header class="site-header">
-  <a class="brand" href="{% url 'restaurant:home' %}">✦ زرّین</a>
-  <nav>
-    <a href="{% url 'restaurant:home' %}#menu">منو</a>
-    <a href="{% url 'restaurant:home' %}#reserve">رزرو میز</a>
-  </nav>
+<a class="skip" href="#main">پرش به محتوای اصلی</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="{% url 'restaurant:home' %}" aria-label="زرّین — بازگشت به بالای صفحه">
+      <span class="brand-mark" aria-hidden="true">ز</span>
+      <span><b>زرّین</b><small>ZARRIN · FINE DINING</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">☰ منو</button>
+    <nav class="nav-links" id="navLinks" aria-label="ناوبری اصلی">
+      <a href="{% url 'restaurant:home' %}#about">داستان ما</a>
+      <a href="{% url 'restaurant:home' %}#menu">منو</a>
+      <a href="{% url 'restaurant:home' %}#specials">پیشنهاد سرآشپز</a>
+      <a href="{% url 'restaurant:home' %}#gallery">گالری</a>
+      <a href="{% url 'restaurant:home' %}#chefs">سرآشپزها</a>
+      <a href="{% url 'restaurant:home' %}#faq">پرسش‌ها</a>
+      <a class="btn btn-gold nav-cta" href="{% url 'restaurant:home' %}#reserve">رزرو میز</a>
+    </nav>
+  </div>
 </header>
-<main class="wrap">{% block content %}{% endblock %}</main>
-<footer class="site-footer">
-  <p>زرّین — هر شب ۱۸ تا ۲۳ · خیابان ولیعصر، کوچهٔ نمایشی، پلاک ۱ (نشانی خیالی) · ۰۲۱-۰۰۰۰۰۰۰۰</p>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="{% url 'restaurant:home' %}" aria-label="زرّین">
+          <span class="brand-mark" aria-hidden="true">ز</span>
+          <span><b>زرّین</b><small>ZARRIN · FINE DINING</small></span>
+        </a>
+        <p>رستوران فاین‌داینینگ خیالی؛ منو مستقیم از دیتابیس جنگو خوانده می‌شود و رزرو شما با کد تأیید ثبت می‌گردد.</p>
+      </div>
+      <nav aria-label="دسترسی سریع">
+        <h3>دسترسی سریع</h3>
+        <ul>
+          <li><a href="{% url 'restaurant:home' %}#menu">منوی فصل</a></li>
+          <li><a href="{% url 'restaurant:home' %}#specials">پیشنهاد سرآشپز</a></li>
+          <li><a href="{% url 'restaurant:home' %}#gallery">گالری</a></li>
+          <li><a href="{% url 'restaurant:home' %}#reserve">رزرو میز</a></li>
+          <li><a href="{% url 'restaurant:home' %}#faq">پرسش‌های متداول</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>ساعت و تماس</h3>
+        <ul>
+          <li>هر شب: ۱۸:۰۰ تا ۲۳:۰۰</li>
+          <li>خیابان ولیعصر، کوچهٔ نمایشی، پلاک ۱ (نشانی خیالی)</li>
+          <li dir="ltr" style="text-align:right">021-0000 0000</li>
+        </ul>
+      </div>
+    </div>
+    <div class="credit">
+      <span>برند، منو و اطلاعات این صفحه کاملاً خیالی و نمایشی‌اند.</span>
+      <span><a href="https://github.com/amirmzvj" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </div>
 </footer>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+<button class="back-to-top" id="backToTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="نمایش بزرگ گالری" hidden>
+  <div class="lb-frame">
+    <div class="lb-art" id="lbArt"></div>
+    <div class="lb-cap">
+      <div><b id="lbTitle"></b><span id="lbSub"></span></div>
+      <div class="lb-btns">
+        <button class="lb-btn" id="lbPrev" type="button" aria-label="قاب قبلی">›</button>
+        <button class="lb-btn" id="lbNext" type="button" aria-label="قاب بعدی">‹</button>
+        <button class="lb-btn" id="lbClose" type="button" aria-label="بستن">✕</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="zc-root" data-feedback-url="{% url 'restaurant:support_feedback' %}" data-reserve-url="{% url 'restaurant:support_reserve' %}" data-order-url="{% url 'restaurant:support_order' %}" data-log-url="{% url 'restaurant:support_log' %}">
+  <button class="zc-fab" id="zarrinChatBtn" type="button" aria-expanded="false" aria-controls="zarrinChatPanel" aria-haspopup="dialog" aria-label="گفت‌وگوی پشتیبانی زرّین">
+    <span class="zc-fab-icon" aria-hidden="true">💬</span> پشتیبانی <span class="zc-dot" aria-hidden="true"></span>
+  </button>
+  <section class="zc-panel" id="zarrinChatPanel" role="dialog" aria-label="پشتیبانی زرّین" hidden>
+    <div class="zc-head">
+      <span class="zc-avatar" aria-hidden="true">ز</span>
+      <div>
+        <h2>پشتیبانی زرّین</h2>
+        <p aria-live="polite">دستیار قانون‌محور (بدون هوش مصنوعی) · رزرو و سفارش در چت</p>
+      </div>
+      <button class="zc-theme-btn" id="zarrinChatTheme" type="button" aria-label="حالت روشن" aria-pressed="false">☀️</button>
+      <button class="zc-close" id="zarrinChatClose" type="button" aria-label="بستن گفت‌وگو">✕</button>
+    </div>
+    <div class="zc-log" id="zarrinChatLog" role="log" aria-live="polite" aria-label="پیام‌های گفت‌وگو"></div>
+    <div class="zc-chips" id="zarrinChatChips" aria-label="پرسش‌های آماده"></div>
+    <form class="zc-form" id="zarrinChatForm">{% csrf_token %}
+      <label class="zc-sr-only" for="zarrinChatInput">پرسش شما از پشتیبانی زرّین</label>
+      <input class="zc-input" id="zarrinChatInput" type="text" maxlength="1000" autocomplete="off" placeholder="مثلاً: رزرو میز می‌خواهم، یا ساعت کاری؟" aria-describedby="zarrinChatHint">
+      <span class="zc-sr-only" id="zarrinChatHint">می‌توانید چند پرسش را با «؟» از هم جدا کنید تا جزءبه‌جزء پاسخ دهم.</span>
+      <button class="zc-send" type="submit" aria-label="ارسال پیام">ارسال</button>
+    </form>
+  </section>
+</div>
 {% endblock %}
-{% block extra_js %}<script src="{% static 'restaurant/js/restaurant.js' %}"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'restaurant/js/restaurant.js' %}?v=20261230-bot4"></script>
+<script src="{% static 'restaurant/js/support-chat.js' %}?v=20261230-bot4"></script>{% endblock %}

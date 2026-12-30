@@ -56,3 +56,51 @@ class Reservation(models.Model):
 
     def __str__(self):
         return f"{self.code} — {self.name} ({self.date} {self.time})"
+
+
+def make_order_code():
+    alphabet = string.ascii_uppercase + string.digits
+    return "ZR-ORD-" + "".join(secrets.choice(alphabet) for _ in range(6))
+
+
+class FoodOrder(models.Model):
+    """In-chat food order (demo): items snapshot with DB prices."""
+
+    class Status(models.TextChoices):
+        CONFIRMED = "confirmed", "ثبت‌شده"
+        CANCELLED = "cancelled", "لغوشده"
+
+    code = models.CharField("کد سفارش", max_length=16, unique=True, default=make_order_code)
+    items = models.JSONField("اقلام سفارش", default=list)
+    subtotal = models.BigIntegerField("جمع اقلام (تومان)", default=0)
+    service_fee = models.BigIntegerField("هزینهٔ خدمات (تومان)", default=0)
+    total = models.BigIntegerField("قابل پرداخت (تومان)", default=0)
+    status = models.CharField("وضعیت", max_length=12, choices=Status.choices,
+                              default=Status.CONFIRMED)
+    created_at = models.DateTimeField("تاریخ ثبت", auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "سفارش غذا"
+        verbose_name_plural = "سفارش‌های غذا"
+
+    def __str__(self):
+        return f"{self.code} — {self.total:,} تومان"
+
+
+class ChatLog(models.Model):
+    """Support-chat question log; unanswered rows flag bot gaps."""
+
+    question = models.CharField("پرسش", max_length=500)
+    intent = models.CharField("قصد تشخیص‌داده‌شده", max_length=60, blank=True)
+    answered = models.BooleanField("پاسخ داده شد", default=True)
+    created_at = models.DateTimeField("زمان", auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "گزارش چت پشتیبانی"
+        verbose_name_plural = "گزارش چت پشتیبانی"
+
+    def __str__(self):
+        mark = "✓" if self.answered else "؟"
+        return f"[{mark}] {self.question[:60]}"

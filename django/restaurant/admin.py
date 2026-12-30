@@ -17,3 +17,22 @@ class ReservationAdmin(admin.ModelAdmin):
     list_filter = ["status", "date"]
     search_fields = ["code", "name", "phone"]
     readonly_fields = ["code", "created_at"]
+
+
+from .models import ChatLog, FoodOrder
+
+
+@admin.register(FoodOrder)
+class FoodOrderAdmin(admin.ModelAdmin):
+    list_display = ["code", "total", "status", "created_at"]
+    list_filter = ["status"]
+    search_fields = ["code"]
+    readonly_fields = ["code", "created_at"]
+
+
+@admin.register(ChatLog)
+class ChatLogAdmin(admin.ModelAdmin):
+    list_display = ["question", "intent", "answered", "created_at"]
+    list_filter = ["answered", "intent"]
+    search_fields = ["question"]
+    readonly_fields = ["created_at"]

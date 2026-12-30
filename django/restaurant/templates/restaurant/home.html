@@ -1,57 +1,328 @@
 {% extends "restaurant/base.html" %}
 {% load fa_extras %}
+{% load static %}
 {% block content %}
-<section class="hero">
-  <p class="eyebrow">FINE DINING · EST. 2013</p>
-  <h1>طعم طلا، در نور شمع</h1>
-  <p>آشپزی ایرانی-مدرن با مواد فصل؛ منوی زیر مستقیم از دیتابیس خوانده می‌شود و رزرو شما با کد تأیید ثبت می‌گردد.</p>
-  <a class="btn" href="#reserve">رزرو میز</a>
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">✦ رستوران فاین‌داینینگ · از سال ۱۳۹۲</p>
+      <h1 id="heroTitle">جایی که نورِ شمع،<br>طعم را <span class="gold">طلایی</span> می‌کند</h1>
+      <p class="lead">در «زرّین» هر بشقاب یک تابلوی کوچک است: مواد اولیهٔ فصل، تکنیک کلاسیک فرانسوی و روح آشپزی ایرانی — در فضایی آرام، تیره و شمع‌روشن برای شب‌هایی که باید به‌یادماندنی شوند.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#reserve">🕯 رزرو میز</a>
+        <a class="btn btn-ghost" href="#menu">مشاهدهٔ منو</a>
+      </div>
+      <div class="hero-stats" aria-label="آمار رستوران">
+        <div><b>۱۲+</b><span>سال تجربه</span></div>
+        <div><b>۲۸</b><span>آیتم در منوی فصل</span></div>
+        <div><b>۴٫۹ از ۵</b><span>امتیاز مهمانان</span></div>
+        <div><b>۳</b><span>سرآشپز ارشد</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="arch"></div>
+      <div class="hero-badge">⭐ <b>پیشنهاد امشب:</b> {% if daily %}{{ daily.name }}{% else %}پیشنهاد سرآشپز{% endif %}</div>
+      <img class="hero-photo" src="{% static 'restaurant/img/hero_kebab.jpg' %}?v=20261230-photo" alt="چلوکباب سلطانی با برنج زعفرانی و ته‌دیگ طلایی" width="1200" height="900">
+      <div class="candle c1"></div>
+      <div class="candle c2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section about" id="about" aria-labelledby="aboutTitle">
+  <div class="wrap about-grid">
+    <div class="about-art reveal" aria-hidden="true"><img class="about-photo" src="{% static 'restaurant/img/interior.jpg' %}?v=20261230-photo" alt="سالن شمع‌روشن و لوکس رستوران زرّین" loading="lazy">
+    </div>
+    <div class="about-copy reveal">
+      <p class="eyebrow">داستان زرّین</p>
+      <h2 id="aboutTitle">از یک آشپزخانهٔ کوچک،<br>تا میزی برای خاطره‌ها</h2>
+      <p>زرّین — در این روایت خیالی — با یک باور ساده آغاز شد: غذای خوب، نیمی طعم است و نیمی فضا. نور کم، موسیقی آرام، بشقاب‌هایی که با دقت نقاشی شده‌اند و خدمتی که پیش از آن‌که بخواهید، نیازتان را حدس می‌زند.</p>
+      <p>منوی ما هر فصل با بازار همان فصل نوشته می‌شود؛ زعفران و پسته و زرشک در کنار تکنیک‌های کلاسیک، تا هر لقمه هم آشنا باشد و هم غافلگیرکننده.</p>
+      <ul class="timeline">
+        <li><b>۱۳۹۲</b><span>افتتاح نخستین سالن ۲۴ نفره با منوی هفت‌قلم (روایت نمایشی).</span></li>
+        <li><b>۱۳۹۷</b><span>راه‌اندازی آشپزخانهٔ باز و میز سرآشپز برای تجربهٔ زندهٔ پخت.</span></li>
+        <li><b>۱۴۰۳</b><span>منوی فصلی «چهار فصل ایران» و همکاری با کشاورزان محلی.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+{% if daily %}
+<section class="section" id="daily" style="padding-top:1rem" aria-labelledby="dailyTitle">
+  <div class="wrap">
+    <div class="daily reveal">
+      <div class="daily-grid">
+        <img class="daily-photo" src="{% static 'restaurant/img/' %}{{ daily.image }}.jpg?v=20261230-photo" alt="عکس {{ daily.name }}" loading="lazy">
+        <div>
+          <p class="eyebrow">✦ غذای ویژهٔ امروز</p>
+          <h3 id="dailyTitle">{{ daily.name }}</h3>
+          <p>{{ daily.description }}</p>
+          <p class="daily-price"><del>{{ daily.price|fa_number }}</del>{{ daily_offer|fa_number }} تومان <span class="tag chef">٪۱۵ تخفیف امروز</span></p>
+          <a class="btn btn-gold" href="#reserve">رزرو میز برای امشب</a>
+        </div>
+        <div class="countdown" aria-label="زمان باقی‌مانده تا پایان پیشنهاد امروز">
+          <small>پایان پیشنهاد امروز تا ساعت ۲۳</small>
+          <span class="clock" id="dailyClock">--:--:--</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section menu-sec" id="menu" aria-labelledby="menuTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">منوی فصل</p>
+      <h2 id="menuTitle">منوی زرّین</h2>
+      <p>منو مستقیم از دیتابیس خوانده می‌شود. قیمت‌ها به تومان و نمایشی‌اند؛ برای حساسیت غذایی پیش از سفارش اطلاع دهید.</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+    </div>
+    <div class="menu-tools reveal">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="zc-sr-only" for="menuSearch">جستجو در منو</label>
+        <input id="menuSearch" type="search" autocomplete="off" placeholder="جستجو در منو… مثلاً کباب، زعفران، گیاهی">
+      </div>
+      <div class="filter-row" role="group" aria-label="فیلتر منو">
+        <button class="chip" type="button" data-filter="veg" aria-pressed="false">🥗 گیاهی</button>
+        <button class="chip" type="button" data-filter="spicy" aria-pressed="false">🌶 تند</button>
+        <button class="chip" type="button" data-filter="chef" aria-pressed="false">⭐ پیشنهاد سرآشپز</button>
+        <select class="sort-select" id="menuSort" aria-label="مرتب‌سازی منو">
+          <option value="default">مرتب‌سازی: پیش‌فرض</option>
+          <option value="price-asc">ارزان‌ترین اول</option>
+          <option value="price-desc">گران‌ترین اول</option>
+          <option value="name">نام غذا</option>
+        </select>
+      </div>
+      <p class="menu-count" id="menuCount" aria-live="polite"></p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="دسته‌بندی منو" id="menuTabs">
+      <button class="tab" type="button" role="tab" data-cat="all" aria-selected="true">✦ همه</button>
+      {% for group in menu %}<button class="tab" type="button" role="tab" data-cat="{{ group.value }}" aria-selected="false">{{ group.label }}</button>{% endfor %}
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      {% for group in menu %}{% for item in group.items %}
+      <article class="dish" data-cat="{{ group.value }}" data-price="{{ item.price }}" data-name="{{ item.name }}" data-tags="{{ item.tag }}" data-search="{{ item.name }} {{ item.description }} {{ item.tag }} {{ group.label }}">
+        <img class="dish-photo" src="{% static 'restaurant/img/' %}{{ item.image }}.jpg?v=20261230-photo" alt="عکس {{ item.name }}" loading="lazy">
+        <div class="dish-body">
+          <div class="dish-top"><h3>{{ item.name }}</h3><span class="dots" aria-hidden="true"></span>
+          <span class="dish-price">{{ item.price|fa_number }} <small>تومان</small></span></div>
+          <p>{{ item.description }}</p>
+          {% if item.tag %}<span class="tag{% if 'گیاهی' in item.tag %} veg{% elif 'تند' in item.tag %} spicy{% elif 'سرآشپز' in item.tag %} chef{% endif %}">{{ item.tag }}</span>{% endif %}
+          <span class="tag">{{ group.label }}</span>
+        </div>
+      </article>
+      {% endfor %}{% endfor %}
+    </div>
+    <div class="menu-empty" id="menuEmpty">
+      <span class="big" aria-hidden="true">🍽️</span>
+      چیزی با این جستجو پیدا نشد؛ کلمهٔ دیگری امتحان کنید یا فیلترها را بردارید.
+    </div>
+    <p class="menu-note">٪۱۰ هزینهٔ خدمات به‌صورت نمایشی در صورت‌حساب محاسبه می‌شود</p>
+  </div>
 </section>
 
 {% if specials %}
-<h2 class="section-title">پیشنهاد سرآشپز</h2>
-<div class="specials">
-  {% for item in specials %}
-  <article class="special"><span class="special-icon" aria-hidden="true">{{ item.icon }}</span>
-    <h3>{{ item.name }}</h3><p>{{ item.description }}</p>
-    <p class="price">{{ item.price|fa_number }} تومان</p></article>
-  {% endfor %}
-</div>
+<section class="section specials" id="specials" aria-labelledby="specialsTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">امضای آشپزخانه</p>
+      <h2 id="specialsTitle">پیشنهادهای سرآشپز</h2>
+      <p>بشقاب‌هایی که نام زرّین با آن‌ها شناخته می‌شود.</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+    </div>
+    <div class="cards3">
+      {% for item in specials %}
+      <article class="special-card reveal">
+        <span class="ribbon">پیشنهاد سرآشپز</span>
+        <img class="special-photo" src="{% static 'restaurant/img/' %}{{ item.image }}.jpg?v=20261230-photo" alt="عکس {{ item.name }}" loading="lazy">
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.description }}</p>
+        <span class="special-price">{{ item.price|fa_number }} تومان</span>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 {% endif %}
 
-<h2 class="section-title" id="menu">منوی زرّین</h2>
-<div class="tabs" role="tablist">
-  {% for group in menu %}
-  <button class="tab{% if forloop.first %} active{% endif %}" role="tab" data-tab="tab-{{ group.value }}">{{ group.label }}</button>
-  {% endfor %}
-</div>
-{% for group in menu %}
-<section class="tab-panel{% if forloop.first %} active{% endif %}" id="tab-{{ group.value }}">
-  {% for item in group.items %}
-  <article class="menu-item">
-    <span class="menu-icon" aria-hidden="true">{{ item.icon }}</span>
-    <div class="menu-text">
-      <h3>{{ item.name }} {% if item.tag %}<span class="tag">{{ item.tag }}</span>{% endif %}</h3>
-      <p>{{ item.description }}</p>
+<!-- ================= GALLERY ================= -->
+<section class="section" id="gallery" aria-labelledby="galleryTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">گالری</p>
+      <h2 id="galleryTitle">قاب‌هایی از زرّین</h2>
+      <p>قاب‌هایی واقعی از سالن، آشپزخانه و بشقاب‌های زرّین؛ روی هر قاب کلیک کنید تا بزرگ دیده شود.</p>
+      <div class="ornament" aria-hidden="true">✦</div>
     </div>
-    <span class="dots" aria-hidden="true"></span>
-    <span class="price">{{ item.price|fa_number }} تومان</span>
-  </article>
-  {% empty %}<p>در این دسته فعلاً غذایی نیست.</p>{% endfor %}
+    <div class="gallery-grid">
+      <button type="button" class="g-card g1 reveal">
+        <img src="{% static 'restaurant/img/candle.jpg' %}?v=20261230-photo" alt="نور شمع، امضای سالن" loading="lazy">
+        <span class="g-cap">نور شمع، امضای سالن<small>هر میز، یک شعلهٔ اختصاصی</small></span>
+      </button>
+      <button type="button" class="g-card g2 reveal">
+        <img src="{% static 'restaurant/img/hero_kebab.jpg' %}?v=20261230-photo" alt="بشقاب اصلی، تابلوی کوچک" loading="lazy">
+        <span class="g-cap">بشقاب اصلی، تابلوی کوچک<small>چیدمان دستی سرآشپز</small></span>
+      </button>
+      <button type="button" class="g-card g3 reveal">
+        <img src="{% static 'restaurant/img/mocktail.jpg' %}?v=20261230-photo" alt="موکتل‌های دست‌ساز" loading="lazy">
+        <span class="g-cap">موکتل‌های دست‌ساز<small>بدون الکل، پر از شخصیت</small></span>
+      </button>
+      <button type="button" class="g-card g4 reveal">
+        <img src="{% static 'restaurant/img/herbs.jpg' %}?v=20261230-photo" alt="سبزی تازهٔ روز" loading="lazy">
+        <span class="g-cap">سبزی تازهٔ روز<small>از باغچهٔ پشت‌بام (خیالی)</small></span>
+      </button>
+      <button type="button" class="g-card g5 reveal">
+        <img src="{% static 'restaurant/img/dessert.jpg' %}?v=20261230-photo" alt="لحظهٔ رونمایی دسر" loading="lazy">
+        <span class="g-cap">لحظهٔ رونمایی دسر<small>زیر گنبد شیشه‌ای</small></span>
+      </button>
+      <button type="button" class="g-card g6 reveal">
+        <img src="{% static 'restaurant/img/arch.jpg' %}?v=20261230-photo" alt="طاق‌های طلایی سالن" loading="lazy">
+        <span class="g-cap">طاق‌های طلایی سالن<small>الهام از معماری ایرانی</small></span>
+      </button>
+    </div>
+  </div>
 </section>
-{% endfor %}
 
-<section class="reserve" id="reserve">
-  <h2>رزرو میز</h2>
-  <p>فرم را پر کنید؛ کد تأیید رزرو بلافاصله صادر می‌شود.</p>
-  <form method="post" action="{% url 'restaurant:reserve' %}" class="form-grid" novalidate>
-    {% csrf_token %}
-    {% for field in form %}
-      <label>{{ field.label }} {{ field }}
-        {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
-      </label>
-    {% endfor %}
-    <button class="btn" type="submit">ثبت رزرو</button>
-  </form>
+<!-- ================= CHEFS ================= -->
+<section class="section specials" id="chefs" aria-labelledby="chefsTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">تیم آشپزخانه</p>
+      <h2 id="chefsTitle">سرآشپزهای زرّین</h2>
+      <p>شخصیت‌ها خیالی‌اند؛ اشتیاقشان به طعم، واقعیِ واقعی است — دست‌کم در این دمو.</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+    </div>
+    <div class="cards3">
+      <article class="chef-card reveal">
+        <img class="chef-photo" src="{% static 'restaurant/img/chef_plating.jpg' %}?v=20261230-photo" alt="سرآشپز در حال چیدن بشقاب" loading="lazy">
+        <h3>آرش زرّین‌فر</h3>
+        <span class="chef-role">سرآشپز ارشد و بنیان‌گذار</span>
+        <p>۱۵ سال تجربه در آشپزخانه‌های تهران و پاریس؛ باور دارد سس خوب، امضای یک رستوران است.</p>
+      </article>
+      <article class="chef-card reveal">
+        <img class="chef-photo" src="{% static 'restaurant/img/pastry_chef.jpg' %}?v=20261230-photo" alt="سرآشپز قنادی در حال تزئین دسر" loading="lazy">
+        <h3>سارا مهرآیین</h3>
+        <span class="chef-role">سرآشپز قنادی</span>
+        <p>متخصص دسرهای مدرن با طعم‌های ایرانی؛ سوفلهٔ شکلات و پاناکوتای زعفران کار اوست.</p>
+      </article>
+      <article class="chef-card reveal">
+        <img class="chef-photo" src="{% static 'restaurant/img/grill_chef.jpg' %}?v=20261230-photo" alt="کباب روی آتش زغال" loading="lazy">
+        <h3>کیان رادمنش</h3>
+        <span class="chef-role">سرآشپز منوی فصل</span>
+        <p>هر فصل با کشاورزان محلی منو را از نو می‌نویسد؛ عاشق آتش، دود و سبزی تازه است.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="section testi" id="testimonials" aria-labelledby="testiTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">نظر مهمانان</p>
+      <h2 id="testiTitle">حرف‌های سر میز</h2>
+      <div class="ornament" aria-hidden="true">✦</div>
+    </div>
+    <div class="slider reveal" id="slider">
+      <span class="quote-mark" aria-hidden="true">”</span>
+      <div id="slides" aria-live="polite">
+        <figure class="slide active"><blockquote>«سالگرد ازدواجمان را اینجا گرفتیم؛ نور شمع، موسیقی و آن کباب بی‌نظیر… هنوز هم هر وقت یادش می‌افتیم لبخند می‌زنیم.»</blockquote><div class="stars" aria-label="امتیاز پنج از پنج">★★★★★</div><figcaption><b>نیلوفر و پارسا</b> · مهمان سالگرد</figcaption></figure>
+        <figure class="slide"><blockquote>«به‌عنوان منتقد غذا می‌گویم: بستنی سنتی زعفرانی زرّین، بهترین دسری است که امسال خورده‌ام. تعادل طعم‌ها بی‌نقص بود.»</blockquote><div class="stars" aria-label="امتیاز پنج از پنج">★★★★★</div><figcaption><b>امیرحسین ر.</b> · منتقد غذا (خیالی)</figcaption></figure>
+        <figure class="slide"><blockquote>«برای جلسهٔ کاری مهمی رزرو کردیم؛ هم فضا حرفه‌ای بود، هم خدمت بی‌صدا و دقیق. قرارداد همان شب امضا شد!»</blockquote><div class="stars" aria-label="امتیاز پنج از پنج">★★★★★</div><figcaption><b>دکتر س. کریمی</b> · مهمان کاری</figcaption></figure>
+        <figure class="slide"><blockquote>«از کشک بادمجان تا فسنجان اردک، هر مرحله یک غافلگیری بود. زرّین دیگر رستوران محبوب خانوادهٔ ماست.»</blockquote><div class="stars" aria-label="امتیاز پنج از پنج">★★★★★</div><figcaption><b>خانوادهٔ احمدی</b> · مهمان ثابت</figcaption></figure>
+      </div>
+      <button class="slider-btn" id="prevBtn" type="button" aria-label="نظر قبلی">›</button>
+      <button class="slider-btn" id="nextBtn" type="button" aria-label="نظر بعدی">‹</button>
+      <div class="dots-nav" id="dotsNav" role="tablist" aria-label="انتخاب نظر"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="delivery" aria-labelledby="deliveryTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">سفارش و ارسال</p>
+      <h2 id="deliveryTitle">زرّین، در خانهٔ شما</h2>
+      <p>همان کیفیت سالن، با بسته‌بندی گرم‌نگه‌دار و ارسال سریع در محدودهٔ مرکزی شهر (نمایشی).</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+    </div>
+    <div class="delivery-grid">
+      <article class="delivery-card reveal"><span class="ic" aria-hidden="true">🛵</span><h3>ارسال ۴۵ دقیقه‌ای</h3><p>در محدودهٔ مرکزی؛ سفارش‌های بالای ۸۰۰ هزار تومان ارسال رایگان دارند.</p></article>
+      <article class="delivery-card reveal"><span class="ic" aria-hidden="true">📦</span><h3>بسته‌بندی گرم</h3><p>ظروف عایق و جداسازی سس و مخلفات تا طعم و بافت غذا حفظ شود.</p></article>
+      <article class="delivery-card reveal"><span class="ic" aria-hidden="true">🎉</span><h3>مهمانی و مراسم</h3><p>منوی گروهی و کیترینگ برای ۱۰ تا ۱۰۰ نفر با چیدمان شمع‌روشن.</p></article>
+      <article class="delivery-card reveal"><span class="ic" aria-hidden="true">☎️</span><h3>ثبت سفارش تلفنی</h3><p>هر شب ۱۸ تا ۲۳ با شمارهٔ <span dir="ltr">021-0000 0000</span> (نمایشی).</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section reserve" id="reserve" aria-labelledby="reserveTitle">
+  <div class="wrap reserve-grid">
+    <div class="reserve-info reveal">
+      <p class="eyebrow">رزرو میز</p>
+      <h2 id="reserveTitle">میزتان را کنار شمع‌ها نگه دارید</h2>
+      <p>فرم را پر کنید؛ رزرو در دیتابیس ثبت و کد تأیید بلافاصله صادر می‌شود.</p>
+      <ul class="info-list">
+        <li><span class="ic" aria-hidden="true">🕐</span><div><b>ساعت کاری</b><span>هر شب ۱۸:۰۰ تا ۲۳:۰۰</span></div></li>
+        <li><span class="ic" aria-hidden="true">📍</span><div><b>نشانی (خیالی)</b><span>خیابان ولیعصر، کوچهٔ نمایشی، پلاک ۱</span></div></li>
+        <li><span class="ic" aria-hidden="true">☎️</span><div><b>تماس</b><span dir="ltr">021-0000 0000</span></div></li>
+        <li><span class="ic" aria-hidden="true">🎂</span><div><b>مناسبت خاص؟</b><span>مناسبت را در فرم بنویسید تا میزتان ویژه چیده شود.</span></div></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <form class="reserve-form" method="post" action="{% url 'restaurant:reserve' %}" novalidate>
+        {% csrf_token %}
+        <h3>فرم رزرو میز</h3>
+        {% if form.errors %}<div class="form-errors" role="alert">رزرو ثبت نشد؛ لطفاً خطاهای مشخص‌شده در فرم را اصلاح کنید.</div>{% endif %}
+        <div class="form-grid">
+          <div class="field"><label for="{{ form.name.id_for_label }}">{{ form.name.label }} *</label>{{ form.name }}
+            {% for e in form.name.errors %}<span class="err" role="alert">{{ e }}</span>{% endfor %}</div>
+          <div class="field"><label for="{{ form.phone.id_for_label }}">{{ form.phone.label }} *</label>{{ form.phone }}
+            {% for e in form.phone.errors %}<span class="err" role="alert">{{ e }}</span>{% endfor %}</div>
+          <div class="field"><label for="{{ form.date.id_for_label }}">{{ form.date.label }} *</label>{{ form.date }}
+            {% for e in form.date.errors %}<span class="err" role="alert">{{ e }}</span>{% endfor %}</div>
+          <div class="field"><label>ساعت *</label>
+            <div class="time-chips" id="timeChips" role="group" aria-label="انتخاب ساعت رزرو">
+              {% for t in time_slots %}<button class="time-chip" type="button" data-time="{{ t }}" aria-pressed="false">{{ t }}</button>{% endfor %}
+            </div>
+            {{ form.time }}
+            {% for e in form.time.errors %}<span class="err" role="alert">{{ e }}</span>{% endfor %}</div>
+          <div class="field"><label>تعداد مهمان *</label>
+            <div class="stepper">
+              <button type="button" id="guestMinus" aria-label="کم کردن مهمان">−</button>
+              <output id="guestOut" aria-live="polite">۲ نفر</output>
+              <button type="button" id="guestPlus" aria-label="زیاد کردن مهمان">+</button>
+            </div>
+            {{ form.guests }}
+            {% for e in form.guests.errors %}<span class="err" role="alert">{{ e }}</span>{% endfor %}</div>
+          <div class="field"><label for="{{ form.occasion.id_for_label }}">{{ form.occasion.label }}</label>{{ form.occasion }}
+            {% for e in form.occasion.errors %}<span class="err" role="alert">{{ e }}</span>{% endfor %}</div>
+        </div>
+        <button class="btn btn-gold form-submit" type="submit">ثبت رزرو ✦</button>
+        <p class="form-note">پس از ثبت، کد تأیید رزرو نمایش داده می‌شود.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faqTitle" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">پرسش‌های متداول</p>
+      <h2 id="faqTitle">پیش از آمدن بدانید</h2>
+      <div class="ornament" aria-hidden="true">✦</div>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item reveal"><button class="faq-q" type="button" aria-expanded="false"><span>رزرو چطور تأیید می‌شود؟</span><span class="chev" aria-hidden="true">▾</span></button><div class="faq-a"><p>پس از ثبت فرم، کد تأیید رزرو صادر می‌شود؛ هنگام ورود همان کد را اعلام کنید.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" type="button" aria-expanded="false"><span>برای مناسبت خاص چه امکاناتی دارید؟</span><span class="chev" aria-hidden="true">▾</span></button><div class="faq-a"><p>میز شمع‌روشن ویژه، کیک اختصاصی و کارت تبریک دست‌نویس؛ مناسبت را در فرم رزرو بنویسید.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" type="button" aria-expanded="false"><span>گزینهٔ گیاهی یا تند هم دارید؟</span><span class="chev" aria-hidden="true">▾</span></button><div class="faq-a"><p>بله؛ در منو با برچسب «گیاهی» و «تند» مشخص شده‌اند و با فیلتر بالای منو می‌توانید سریع پیدایشان کنید.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" type="button" aria-expanded="false"><span>ارسال به خانه هم دارید؟</span><span class="chev" aria-hidden="true">▾</span></button><div class="faq-a"><p>بله، هر شب ۱۸ تا ۲۳ در محدودهٔ مرکزی شهر؛ سفارش‌های بالای ۸۰۰ هزار تومان ارسال رایگان دارند (نمایشی).</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q" type="button" aria-expanded="false"><span>سیاست لغو رزرو چیست؟</span><span class="chev" aria-hidden="true">▾</span></button><div class="faq-a"><p>لغو تا ۴ ساعت پیش از زمان رزرو بدون هزینه است؛ برای گروه‌های بالای ۸ نفر یک روز زودتر خبر دهید.</p></div></div>
+    </div>
+  </div>
 </section>
 {% endblock %}

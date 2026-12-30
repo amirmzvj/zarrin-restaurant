@@ -7,8 +7,11 @@ PHONE_RE = re.compile(r"^09\d{9}$")
 
 
 class ReservationForm(forms.Form):
-    name = forms.CharField(label="نام و نام خانوادگی", max_length=120)
-    phone = forms.CharField(label="موبایل", max_length=11)
+    name = forms.CharField(label="نام و نام خانوادگی", max_length=120,
+                           widget=forms.TextInput(attrs={"placeholder": "مثلاً سارا محمدی", "autocomplete": "name"}))
+    phone = forms.CharField(label="موبایل", max_length=11,
+                            widget=forms.TextInput(attrs={"placeholder": "09123456789", "dir": "ltr",
+                                                          "style": "text-align:left", "autocomplete": "tel"}))
     date = forms.DateField(
         label="تاریخ",
         input_formats=["%Y-%m-%d"],
@@ -17,10 +20,12 @@ class ReservationForm(forms.Form):
     time = forms.TimeField(
         label="ساعت",
         input_formats=["%H:%M"],
-        widget=forms.TimeInput(attrs={"type": "time"}),
+        widget=forms.HiddenInput(),
     )
-    guests = forms.IntegerField(label="تعداد مهمان", min_value=1, max_value=20)
-    occasion = forms.CharField(label="مناسبت (اختیاری)", max_length=80, required=False)
+    guests = forms.IntegerField(label="تعداد مهمان", min_value=1, max_value=20,
+                                initial=2, widget=forms.HiddenInput())
+    occasion = forms.CharField(label="مناسبت (اختیاری)", max_length=80, required=False,
+                               widget=forms.TextInput(attrs={"placeholder": "مثلاً تولد، سالگرد، جلسهٔ کاری…"}))
 
     def clean_phone(self):
         phone = self.cleaned_data["phone"].strip()
