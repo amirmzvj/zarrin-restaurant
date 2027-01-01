@@ -120,7 +120,7 @@ python manage.py test
         ├── static/restaurant/      # css + js (incl. support-chat.css / support-chat.js)
         ├── management/commands/seed_demo.py
         ├── migrations/
-        └── tests.py            # 5 tests
+        └── tests.py            # 18 tests
 ```
 
 ## Author
@@ -139,7 +139,7 @@ MIT — see [LICENSE](LICENSE).
 
 - `arch.jpg` — https://infra2.centraldnserver.com/%d9%be%d8%b1%d9%88%da%98%d9%87-%d9%87%d8%a7%db%8c-%d9%85%d8%a7/
 - `baghali.jpg` — https://banoorestaurant.ae/menu/
-- `baklava.jpg` — https://www.orderelifstablecatering.com/shop/beverages/W6RFZTUKOAUBKCNEEFQ6GDKL
+- `baklava.jpg` — منبع اصلی دیگر در دسترس نیست
 - `candle.jpg` — https://www.dlightonline.com/blog/5-modern-trends-in-restaurant-table-candles-for-2026/
 - `chef_plating.jpg` — https://demo.stoyp.no/form13-restaurant/event/
 - `coffee.jpg` — https://brewslowly.com/how-to-make-turkish-coffee/
@@ -154,7 +154,7 @@ MIT — see [LICENSE](LICENSE).
 - `hero_kebab.jpg` — https://foodvibely.com/best-persian-restaurants/
 - `hummus.jpg` — https://supliice.com/game-night-snacks-and-appetizers/
 - `icecream.jpg` — https://saffronir.com/2026/11/persian-saffron-ice-cream-bastani-sonnati/
-- `interior.jpg` — https://1370265-dd7e10437d4342a9849dcff659b385f5-5-v1.app.atoms.dev/
+- `interior.jpg` — منبع اصلی دیگر در دسترس نیست
 - `kashk.jpg` — https://vegetive.com/en/recipes/kashk-e-bademjan/
 - `lemonade.jpg` — https://www.chive.recipes/recipes/cucumber-mint-lemonade-370c2a
 - `mirza.jpg` — https://foodtank.ir/%d8%b7%d8%b1%d8%b2-%d8%aa%d9%87%db%8c%d9%87-%d9%85%db%8c%d8%b1%d8%b2%d8%a7-%d9%82%d8%a7%d8%b3%d9%85%db%8c/
